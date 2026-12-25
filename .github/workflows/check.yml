@@ -1,0 +1,43 @@
+name: Check
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: check-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  formulae:
+    name: Install / ${{ matrix.system }}
+    runs-on: ${{ matrix.system }}
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        system: [macos-15, ubuntu-24.04, ubuntu-24.04-arm]
+    env:
+      HOMEBREW_NO_ANALYTICS: '1'
+      HOMEBREW_NO_INSTALL_CLEANUP: '1'
+    steps:
+      # Checks this repository out as the tap thorfuchs/tap.
+      - uses: Homebrew/actions/setup-homebrew@8cb84bb24421587dec8b6428eaff69339e71b29c # main, 2026-12-25
+      - name: Style and audit
+        run: |
+          brew style thorfuchs/tap
+          brew audit --strict --online --tap thorfuchs/tap
+      - name: Install and test
+        run: |
+          brew install --formula thorfuchs/tap/jnc
+          brew test thorfuchs/tap/jnc
+      - name: Check the signature after installation
+        if: runner.os == 'macOS'
+        run: |
+          program="$(brew --prefix jnc)/libexec/bin/swift-json"
+          codesign --verify --strict --verbose=2 "$program"
+          codesign --display --verbose=2 "$program" 2>&1 | tee signature.txt
+          grep -F 'Authority=Developer ID Application:' signature.txt
+          # Asks Apple whether this exact program was notarized.
+          codesign --verify --test-requirement='=notarized' --check-notarization --verbose=2 "$program"
