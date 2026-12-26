@@ -30,14 +30,15 @@ jobs:
           brew audit --strict --online --tap thorfuchs/tap
       - name: Install and test
         run: |
-          brew install --formula thorfuchs/tap/jnc
-          brew test thorfuchs/tap/jnc
-      - name: Check the signature after installation
+          brew install --formula thorfuchs/tap/jnc thorfuchs/tap/lqc
+          brew test thorfuchs/tap/jnc thorfuchs/tap/lqc
+      - name: Check the signatures after installation
         if: runner.os == 'macOS'
         run: |
-          program="$(brew --prefix jnc)/libexec/bin/swift-json"
-          codesign --verify --strict --verbose=2 "$program"
-          codesign --display --verbose=2 "$program" 2>&1 | tee signature.txt
-          grep -F 'Authority=Developer ID Application:' signature.txt
-          # Asks Apple whether this exact program was notarized.
-          codesign --verify --test-requirement='=notarized' --check-notarization --verbose=2 "$program"
+          for program in "$(brew --prefix jnc)/libexec/bin/swift-json" "$(brew --prefix lqc)/bin/liquid"; do
+            codesign --verify --strict --verbose=2 "$program"
+            codesign --display --verbose=2 "$program" 2>&1 | tee signature.txt
+            grep -F 'Authority=Developer ID Application:' signature.txt
+            # Asks Apple whether this exact program was notarized.
+            codesign --verify --test-requirement='=notarized' --check-notarization --verbose=2 "$program"
+          done

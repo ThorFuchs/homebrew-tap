@@ -6,15 +6,17 @@ Command line tools from the Swift packages of [ThorFuchs](https://github.com/Tho
 | Command | What it does | From |
 | --- | --- | --- |
 | `jnc` | Check, query, compare and transform JSON, with JSON Schema validation | [Swift-JSON](https://github.com/ThorFuchs/Swift-JSON) |
+| `lqc` | Render, validate and inspect Shopify Liquid templates | [Swift-Liquid](https://github.com/ThorFuchs/Swift-Liquid) |
 
 ## Install
 
 ```sh
-brew install thorfuchs/tap/jnc
+brew install thorfuchs/tap/jnc thorfuchs/tap/lqc
 jnc help
+lqc --help
 ```
 
-The full name matters: Homebrew then trusts this one formula and not the whole tap.
+The full name matters: Homebrew then trusts the formulae you name and not the whole tap.
 You get a finished program, so Swift is not needed.
 
 - **macOS:** 15 or later on Apple silicon. The programs are signed with a Developer ID and
@@ -23,6 +25,8 @@ You get a finished program, so Swift is not needed.
 
 `jnc` is also installed as `swift-json`, the name used in its help and in the
 [documentation](https://github.com/ThorFuchs/Swift-JSON/blob/main/Documentation/CLI.md).
+`lqc` is also installed as `liquid`; see its
+[documentation](https://github.com/ThorFuchs/Swift-Liquid/blob/main/Documentation/CLI.md).
 
 ## Update a formula
 
