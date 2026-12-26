@@ -1,0 +1,10 @@
+{
+  "customer": {"name": "Ada & Co"},
+  "order": {
+    "number": 1042,
+    "lines": [
+      {"title": "Notebook", "quantity": 2},
+      {"title": "Fountain pen", "quantity": 1}
+    ]
+  }
+}

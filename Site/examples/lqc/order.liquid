@@ -1,0 +1,4 @@
+Order {{ order.number }} for {{ customer.name | escape }}
+{%- for line in order.lines %}
+{{ line.quantity }} x {{ line.title }}
+{%- endfor %}

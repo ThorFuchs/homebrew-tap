@@ -1,0 +1,53 @@
+{
+  "jnc": {
+    "format": "JSON",
+    "headline": "Check, query and change JSON.",
+    "text": "Formats, validates, queries, compares and patches JSON. Numbers stay exact, every violation names its place, and nothing is fetched from the network.",
+    "alias": "swift-json",
+    "engine": "Swift JSON",
+    "repository": "https://github.com/ThorFuchs/Swift-JSON",
+    "documentation": "https://thorfuchs.github.io/Swift-JSON/",
+    "manual": "https://github.com/ThorFuchs/Swift-JSON/blob/{version}/Documentation/CLI.md",
+    "colors": {"light": ["#7c3376", "#5f2259", "#f0e4f2"], "dark": ["#dd91d6", "#f0b8ea", "#33213b"]},
+    "capabilities": true,
+    "completions": "The formula installs completion for bash, zsh and fish, for both names.",
+    "teaser": "query",
+    "examples": [
+      {"id": "query", "title": "Pick values out of a document", "text": "The filter language is close to jq. The whole document is checked, not only the part that matches.", "files": ["order.json"], "command": "jnc query '.items[] | select(.price > 5) | .sku' order.json", "exit": 0},
+      {"id": "total", "title": "Calculate without rounding", "text": "The ID is larger than a Double can hold, and the total is added up in decimals.", "files": [], "command": "jnc query --compact '{id, total: ([.items[] | .price * .quantity] | add)}' order.json", "exit": 0},
+      {"id": "validate", "title": "Validate against a JSON Schema", "text": "An invalid document is a result, not a failure: the report lists each value and the rule it broke, and the exit status is 1.", "files": ["order.schema.json", "invalid.json"], "command": "jnc validate --schema order.schema.json invalid.json", "exit": 1},
+      {"id": "diff", "title": "See what changed", "text": "The difference between two documents is a JSON Patch, which jnc patch can apply again.", "files": ["changed.json"], "command": "jnc diff order.json changed.json", "exit": 0},
+      {"id": "jsonpath", "title": "Search with JSONPath", "text": "Each match comes with its exact path, one per line.", "files": [], "command": "jnc jsonpath '$.items[?@.price < 5].sku' order.json", "exit": 0}
+    ]
+  },
+  "lqc": {
+    "format": "Liquid",
+    "headline": "Render and check Liquid templates.",
+    "text": "Renders Shopify Liquid templates with JSON data, finds syntax errors before anything is rendered and lists the partials and variables a template uses.",
+    "alias": "liquid",
+    "engine": "Swift Liquid",
+    "repository": "https://github.com/ThorFuchs/Swift-Liquid",
+    "documentation": "https://thorfuchs.github.io/Swift-Liquid/",
+    "manual": "https://github.com/ThorFuchs/Swift-Liquid/blob/{version}/Documentation/CLI.md",
+    "colors": {"light": ["#155c96", "#0e4674", "#dceaf6"], "dark": ["#78b4f2", "#a6cdf7", "#1f3550"]},
+    "exit_codes": {
+      "0": "Success, also when an inspection finds missing partials",
+      "2": "Wrong command, option or file combination",
+      "3": "The template or data could not be read",
+      "4": "Syntax error in the template",
+      "5": "Rendering failed",
+      "6": "Limit reached",
+      "7": "Writing the output failed",
+      "8": "Cancelled",
+      "70": "Internal error"
+    },
+    "commands": ["render", "validate", "inspect template", "inspect dependencies"],
+    "teaser": "render",
+    "examples": [
+      {"id": "render", "title": "Render a template with JSON", "text": "Values come from a JSON file. The escape filter makes the customer's name safe for HTML.", "files": ["order.liquid", "ada.json"], "command": "lqc render order.liquid --data ada.json", "exit": 0},
+      {"id": "validate", "title": "Find a syntax error", "text": "validate reads the template without rendering it. The message names line and column, and the exit status is 4.", "files": ["broken.liquid"], "command": "lqc validate broken.liquid", "exit": 4},
+      {"id": "dependencies", "title": "Find a missing partial", "text": "The page asks for a header and a footer. Only the header exists, so the footer has no resolved name.", "files": ["page.liquid", "partials/header.liquid"], "command": "lqc inspect dependencies page.liquid --partials partials", "exit": 0},
+      {"id": "template", "title": "List what a template uses", "text": "Variables, filters and partials, without any data.", "files": [], "command": "lqc inspect template order.liquid", "exit": 0}
+    ]
+  }
+}

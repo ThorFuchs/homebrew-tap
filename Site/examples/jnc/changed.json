@@ -1,0 +1,9 @@
+{
+  "id": 9007199254740993,
+  "currency": "EUR",
+  "amount": 24.85,
+  "items": [
+    {"sku": "A-100", "price": 4.95, "quantity": 3},
+    {"sku": "B-200", "price": 10.00, "quantity": 1}
+  ]
+}
