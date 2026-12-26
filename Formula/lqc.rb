@@ -3,7 +3,7 @@ class Lqc < Formula
   homepage "https://thorfuchs.github.io/Swift-Liquid/"
   # macOS: signed with a Developer ID and notarized by Apple. Linux is set below.
   url "https://github.com/ThorFuchs/Swift-Liquid/releases/download/4.1.0/swift-liquid-4.1.0-macos-arm64.tar.gz"
-  sha256 "0000000000000000000000000000000000000000000000000000000000000000"
+  sha256 "13a1624bf6c2e08bef02d043e42bf554a680d20212b5deb34e4eadf646f3e52e"
   license "Apache-2.0"
 
   livecheck do
