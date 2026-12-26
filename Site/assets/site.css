@@ -1,18 +1,18 @@
 /* SPDX-License-Identifier: Apache-2.0
    Swift CLI tools site. Adapted from Documentation/Site/site.css of Swift JSON
    (https://github.com/ThorFuchs/Swift-JSON), itself adapted from Swift Math Engine. Apache-2.0.
-   The shared frame is graphite, so that each tool can keep the colour of its engine.
+   The shared frame is amber. Each tool keeps the colour of its engine.
    Tool colours are in tools.json and arrive as .tool-NAME rules in tools.css. */
 :root {
   --ink: #1b222c;
   --muted: #566171;
-  --accent: #36424f;
-  --accent-strong: #1f2933;
-  --accent-soft: #e4e9ee;
-  --wash: #f7f8fa;
+  --accent: #7a5200;
+  --accent-strong: #5c3d00;
+  --accent-soft: #f8e8c8;
+  --wash: #fdfaf4;
   --surface: #ffffff;
-  --line: #d9dee4;
-  --code-bg: #f1f3f6;
+  --line: #eadfc9;
+  --code-bg: #f9f3e6;
   --radius: 14px;
   --shadow: 0 1px 2px rgba(27, 34, 44, .06), 0 8px 24px rgba(27, 34, 44, .08);
   --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", "IBM Plex Sans", Inter, system-ui, sans-serif;
@@ -23,13 +23,13 @@
   :root {
     --ink: #e9edf2;
     --muted: #adb7c3;
-    --accent: #c5d0dc;
-    --accent-strong: #e3eaf1;
-    --accent-soft: #2c3540;
-    --wash: #14181e;
-    --surface: #1c222a;
-    --line: #36404c;
-    --code-bg: #0f1318;
+    --accent: #f5bd55;
+    --accent-strong: #ffd68c;
+    --accent-soft: #40311a;
+    --wash: #1b1711;
+    --surface: #252018;
+    --line: #463b2a;
+    --code-bg: #14110c;
     --shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 8px 24px rgba(0, 0, 0, .25);
   }
 }

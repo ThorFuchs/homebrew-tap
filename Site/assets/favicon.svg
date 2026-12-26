@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><title>Swift CLI tools</title>
-<style>rect{fill:#36424f}path{stroke:#fff}@media (prefers-color-scheme:dark){rect{fill:#c5d0dc}path{stroke:#14181e}}</style>
+<style>rect{fill:#7a5200}path{stroke:#fff}@media (prefers-color-scheme:dark){rect{fill:#f5bd55}path{stroke:#1b1711}}</style>
 <rect width="64" height="64" rx="14"/>
 <path d="M16 20l13 12-13 12M34 45h15" fill="none" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>
