@@ -167,4 +167,4 @@ pre:focus-visible { outline-offset: -3px; }
 .columns p { margin: 0 0 14px; color: var(--muted); }
 .crumb { margin: 0 0 18px; font-size: 15px; }
 @media (max-width: 900px) { .pair { grid-template-columns: minmax(0, 1fr); } }
-@media (max-width: 640px) { .reference summary { grid-template-columns: minmax(0, 1fr) auto; gap: 4px 16px; } .reference summary span { grid-row: 2; grid-column: 1 / -1; } .tool { padding: 20px; } }
+@media (max-width: 640px) { .reference summary { grid-template-columns: minmax(0, 1fr) auto; gap: 4px 16px; } .reference summary span { grid-row: 2; grid-column: 1 / -1; } .tool { padding: 20px; } .options thead { display: none; } .options td { display: block; padding-inline: 4px; } .options td + td { border-top: 0; padding-top: 0; } .options code { white-space: normal; } }

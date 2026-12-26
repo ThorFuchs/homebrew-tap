@@ -262,7 +262,7 @@ def example_block(tool, example):
 
 def option_table(options):
     rows = ''.join(f'<tr><td><code>{esc(name)}</code></td><td>{esc(summary)}</td></tr>' for name, summary in options)
-    return (f'<div class="scroll"><table class="facts-table"><thead><tr><th scope="col">Option</th><th scope="col">Effect</th></tr></thead>'
+    return (f'<div class="scroll"><table class="facts-table options"><thead><tr><th scope="col">Option</th><th scope="col">Effect</th></tr></thead>'
             f'<tbody>{rows}</tbody></table></div>') if options else ''
 
 
