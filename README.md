@@ -7,6 +7,8 @@ Command line tools from the Swift packages of [ThorFuchs](https://github.com/Tho
 | --- | --- | --- |
 | `jnc` | Check, query, compare and transform JSON, with JSON Schema validation | [Swift-JSON](https://github.com/ThorFuchs/Swift-JSON) |
 
+Examples, commands and exit codes: [thorfuchs.github.io/homebrew-tap](https://thorfuchs.github.io/homebrew-tap/)
+
 ## Install
 
 ```sh
@@ -31,5 +33,19 @@ The programs are built and released in their own repositories. After a release:
 1. Set the three `url` lines and the three `sha256` lines in `Formula/NAME.rb`. The
    checksums are in the release's `SHA256SUMS`.
 2. Open a pull request. It installs and tests the formula on macOS and Linux.
+
+## Update the site
+
+`Site/build.py` writes the [site](https://thorfuchs.github.io/homebrew-tap/) from the formulae and
+the installed programs. Commands, exit codes and example output come from the programs, so a
+new version needs no edit there. A new tool needs an entry in `Site/tools.json` and its example
+files in `Site/examples/NAME`; the build stops if the entry is missing. To look at it locally:
+
+```sh
+python3 Site/build.py --output /tmp/site
+python3 -m http.server --directory /tmp/site
+```
+
+A push to `main` publishes the site.
 
 Problems with a program belong in its own repository, problems with installing it here.
