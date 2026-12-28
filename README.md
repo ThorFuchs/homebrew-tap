@@ -7,15 +7,17 @@ Command line tools from the Swift packages of [ThorFuchs](https://github.com/Tho
 | --- | --- | --- |
 | `jnc` | Check, query, compare and transform JSON, with JSON Schema validation | [Swift-JSON](https://github.com/ThorFuchs/Swift-JSON) |
 | `lqc` | Render, validate and inspect Shopify Liquid templates | [Swift-Liquid](https://github.com/ThorFuchs/Swift-Liquid) |
+| `mtc` | Check KaTeX formulas and render them as MathML, Typst, Word, SVG, PNG or PDF | [Swift-Math-Engine](https://github.com/ThorFuchs/Swift-Math-Engine) |
 
 Examples, commands and exit codes: [thorfuchs.github.io/homebrew-tap](https://thorfuchs.github.io/homebrew-tap/)
 
 ## Install
 
 ```sh
-brew install thorfuchs/tap/jnc thorfuchs/tap/lqc
+brew install thorfuchs/tap/jnc thorfuchs/tap/lqc thorfuchs/tap/mtc
 jnc help
 lqc --help
+mtc help
 ```
 
 The full name matters: Homebrew then trusts the formulae you name and not the whole tap.
@@ -29,6 +31,8 @@ You get a finished program, so Swift is not needed.
 [documentation](https://github.com/ThorFuchs/Swift-JSON/blob/main/Documentation/CLI.md).
 `lqc` is also installed as `liquid`; see its
 [documentation](https://github.com/ThorFuchs/Swift-Liquid/blob/main/Documentation/CLI.md).
+`mtc` is also installed as `swift-math`, the name used in its help and in the
+[documentation](https://github.com/ThorFuchs/Swift-Math-Engine/blob/main/Docs/CLI.md).
 
 ## Update a formula
 
