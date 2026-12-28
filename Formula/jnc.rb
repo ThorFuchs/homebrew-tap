@@ -2,8 +2,8 @@ class Jnc < Formula
   desc "Check, query, compare and transform JSON, with JSON Schema validation"
   homepage "https://thorfuchs.github.io/Swift-JSON/"
   # macOS: signed with a Developer ID and notarized by Apple. Linux is set below.
-  url "https://github.com/ThorFuchs/Swift-JSON/releases/download/2.1.0/swift-json-2.1.0-macos-arm64.tar.gz"
-  sha256 "9ed546a642a5a32282c02924b3fc1cbc51dc7aea7ba6a57067262862711fa87f"
+  url "https://github.com/ThorFuchs/Swift-JSON/releases/download/2.2.0/swift-json-2.2.0-macos-arm64.tar.gz"
+  sha256 "ec0464ef13e65774484d1c8ed7946c7887951a22cf6b4f17ae0898176e414d46"
   license "Apache-2.0"
 
   livecheck do
@@ -18,12 +18,12 @@ class Jnc < Formula
 
   on_linux do
     on_arm do
-      url "https://github.com/ThorFuchs/Swift-JSON/releases/download/2.1.0/swift-json-2.1.0-linux-arm64.tar.gz"
-      sha256 "bbe9ee32c221252e3ee97e8faac8d7696966b6bfb685d2025d7b0136b5d5efad"
+      url "https://github.com/ThorFuchs/Swift-JSON/releases/download/2.2.0/swift-json-2.2.0-linux-arm64.tar.gz"
+      sha256 "c62c0b97200df9a8ac89870ba96ea38d9a7597a38910aa04a225888c18482e36"
     end
     on_intel do
-      url "https://github.com/ThorFuchs/Swift-JSON/releases/download/2.1.0/swift-json-2.1.0-linux-x86_64.tar.gz"
-      sha256 "6664f6d088625cf7cd4b1d67935a6d08e65293ae8ece7f2b46c89e38091f6cae"
+      url "https://github.com/ThorFuchs/Swift-JSON/releases/download/2.2.0/swift-json-2.2.0-linux-x86_64.tar.gz"
+      sha256 "0b1f36c6d5bb6195733b60b6ef65bfe79eb32ab8018905857892c6b85f187ade"
     end
   end
 
