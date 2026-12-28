@@ -49,5 +49,26 @@
       {"id": "dependencies", "title": "Find a missing partial", "text": "The page asks for a header and a footer. Only the header exists, so the footer has no resolved name.", "files": ["page.liquid", "partials/header.liquid"], "command": "lqc inspect dependencies page.liquid --partials partials", "exit": 0},
       {"id": "template", "title": "List what a template uses", "text": "Variables, filters and partials, without any data.", "files": [], "command": "lqc inspect template order.liquid", "exit": 0}
     ]
+  },
+  "mtc": {
+    "format": "KaTeX",
+    "headline": "Check and render formulas.",
+    "text": "Checks formulas in KaTeX's LaTeX syntax and renders them as MathML, Typst, Word, OpenDocument, SVG, PNG or PDF. Fonts are included, and no browser is needed.",
+    "alias": "swift-math",
+    "engine": "Swift Math Engine",
+    "repository": "https://github.com/ThorFuchs/Swift-Math-Engine",
+    "documentation": "https://thorfuchs.github.io/Swift-Math-Engine/",
+    "manual": "https://github.com/ThorFuchs/Swift-Math-Engine/blob/{version}/Docs/CLI.md",
+    "colors": {"light": ["#514096", "#3f3080", "#e9e7f7"], "dark": ["#b9adf8", "#d3cbff", "#2a2944"]},
+    "capabilities": true,
+    "completions": "The formula installs completion for bash, zsh and fish, for both names.",
+    "teaser": "typst",
+    "examples": [
+      {"id": "typst", "title": "Turn a formula into Typst", "text": "The result can be pasted into a Typst document. For another format, change one word.", "files": ["roots.tex"], "command": "mtc render roots.tex --format typst --display", "exit": 0},
+      {"id": "check", "title": "Find a mistake", "text": "check only reports. The message gives the place in the source, and the exit status is 2.", "files": ["broken.tex"], "command": "mtc check broken.tex", "exit": 2},
+      {"id": "diagnostics", "title": "Read the mistakes in a script", "text": "Every message is one JSON object with its code and its place.", "files": [], "command": "mtc check broken.tex --diagnostics json", "exit": 2},
+      {"id": "macro", "title": "Bring your own macros", "text": "Macros work as in KaTeX's macros option.", "files": ["plane.tex"], "command": "mtc render plane.tex --format typst --macro '\\RR=\\mathbb{R}'", "exit": 0},
+      {"id": "mathml", "title": "Write MathML for a web page", "text": "Without a file, the formula comes from standard input.", "files": [], "command": "echo 'x^2' | mtc render --format mathml", "exit": 0}
+    ]
   }
 }

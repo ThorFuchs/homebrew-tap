@@ -48,7 +48,7 @@ class Tool:
         self.manual = self.manual.format(version=self.version)
         expect(shutil.which(name), f'{name} is not installed')
         status, text = run([name, '--version'])
-        expect(status == 0 and text.split()[-1:] == [self.version],
+        expect(status == 0 and self.version in text.split(),
                f'{name} --version says {text.strip()!r}, the formula has {self.version}')
         self.read_reference()
         self.run_examples()
@@ -62,10 +62,10 @@ class Tool:
             self.exits = [(e['status'], e['meaning']) for e in data['exitStatuses']]
             for command in data['commands']:
                 usage = '\n'.join(' '.join([self.name, command['name'], *form['words'],
-                                            *(self.operand(o) for o in form['operands'])]) for form in command['forms'])
+                                            *(self.operand(o) for o in form['operands'])]) for form in self.forms(command))
                 self.reference.append((command['name'], command['summary'], usage,
                                        [(self.spelling(o), o['summary']) for o in command['options']]))
-            self.common = [(self.spelling(o), o['summary']) for o in data['commonOptions']]
+            self.common = [(self.spelling(o), o['summary']) for o in data.get('commonOptions', [])]
             return
         self.common = []
         for command in self.commands:
@@ -82,13 +82,23 @@ class Tool:
         self.exits = list(self.exit_codes.items())
 
     @staticmethod
+    def forms(command):
+        """The ways to call a command. `mtc` lists plain operand names instead of forms."""
+        if 'forms' in command:
+            return command['forms']
+        choices = '|'.join(command['operandChoices'])
+        return [{'words': [], 'operands': [{'name': choices or name.upper(), 'repeats': False,
+                                           'required': not command['operandsAreOptional']} for name in command['operands']]}]
+
+    @staticmethod
     def operand(operand):
         name = operand['name'] + ('...' if operand['repeats'] else '')
         return name if operand['required'] else f'[{name}]'
 
     @staticmethod
     def spelling(option):
-        names = ', '.join(option[key] for key in ('short', 'name') if option.get(key))
+        short = [option['short']] if option.get('short') else option.get('aliases', [])
+        names = ', '.join([*short, option['name']])
         if option.get('choices'):
             return f"{names} {'|'.join(option['choices'])}"
         return names
