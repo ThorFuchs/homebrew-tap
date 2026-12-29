@@ -83,12 +83,12 @@ class Tool:
 
     @staticmethod
     def forms(command):
-        """The ways to call a command. `mtc` lists plain operand names instead of forms."""
+        """The ways to call a command. `mdc` and `mtc` list plain operand names instead of forms."""
         if 'forms' in command:
             return command['forms']
         choices = '|'.join(command['operandChoices'])
         return [{'words': [], 'operands': [{'name': choices or name.upper(), 'repeats': False,
-                                           'required': not command['operandsAreOptional']} for name in command['operands']]}]
+                                           'required': not command.get('operandsAreOptional')} for name in command['operands']]}]
 
     @staticmethod
     def operand(operand):
