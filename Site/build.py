@@ -287,6 +287,9 @@ def tool_page(tool, tools):
     exits = ''.join(f'<tr><td>{status}</td><td>{esc(meaning[0].upper() + meaning[1:])}</td></tr>' for status, meaning in tool.exits)
     completions = (f'<p class="note">{esc(tool.completions)} <a href="https://docs.brew.sh/Shell-Completion">Set up your shell</a></p>'
                    if getattr(tool, 'completions', '') else '')
+    # dgc calls itself dgc; the older tools use their long name.
+    help_text = run([tool.name, 'help'])[1] or ''
+    long_name = '' if help_text.startswith(tool.name + ' ') else f' Help in the terminal uses the longer name <code>{esc(tool.alias)}</code>.'
     main = f'''<main id="main" class="tool-{tool.name}">
 <section class="hero" aria-labelledby="hero-title">
   <div class="wrap hero-grid">
@@ -331,9 +334,6 @@ def tool_page(tool, tools):
   </div>
 </section>
 </main>'''
-    # dgc calls itself dgc; the older tools use their long name.
-    help_text = run([tool.name, 'help'])[1] or ''
-    long_name = '' if help_text.startswith(tool.name + ' ') else f' Help in the terminal uses the longer name <code>{esc(tool.alias)}</code>.'
     return page(f'{tool.name}: {tool.headline.rstrip(".")}', tool.text, f'{tool.name}/', main, tools, '../', tool.name)
 
 
