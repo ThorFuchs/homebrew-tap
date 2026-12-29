@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "source": {
+    "columns": {
+      "region": { "order": ["North", "South"] },
+      "sales": { "unit": "items" }
+    },
+    "rows": [
+      { "region": "North", "sales": 125 },
+      { "region": "South", "sales": "eighty" },
+      { "region": "West", "sales": 97 }
+    ]
+  },
+  "projection": {
+    "type": "keyed-measures/bar/vertical-category-column",
+    "roles": { "category": "region", "value": "sales" }
+  }
+}

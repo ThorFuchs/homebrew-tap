@@ -30,12 +30,12 @@ jobs:
           brew audit --strict --online --tap thorfuchs/tap
       - name: Install and test
         run: |
-          brew install --formula thorfuchs/tap/jnc thorfuchs/tap/lqc thorfuchs/tap/mdc thorfuchs/tap/mtc
-          brew test thorfuchs/tap/jnc thorfuchs/tap/lqc thorfuchs/tap/mdc thorfuchs/tap/mtc
+          brew install --formula thorfuchs/tap/dgc thorfuchs/tap/jnc thorfuchs/tap/lqc thorfuchs/tap/mdc thorfuchs/tap/mtc
+          brew test thorfuchs/tap/dgc thorfuchs/tap/jnc thorfuchs/tap/lqc thorfuchs/tap/mdc thorfuchs/tap/mtc
       - name: Check the signatures after installation
         if: runner.os == 'macOS'
         run: |
-          for program in "$(brew --prefix jnc)/libexec/bin/swift-json" "$(brew --prefix lqc)/bin/liquid" "$(brew --prefix mdc)/libexec/bin/mdc" "$(brew --prefix mtc)/libexec/bin/swift-math"; do
+          for program in "$(brew --prefix dgc)/libexec/bin/dgc" "$(brew --prefix jnc)/libexec/bin/swift-json" "$(brew --prefix lqc)/bin/liquid" "$(brew --prefix mdc)/libexec/bin/mdc" "$(brew --prefix mtc)/libexec/bin/swift-math"; do
             codesign --verify --strict --verbose=2 "$program"
             codesign --display --verbose=2 "$program" 2>&1 | tee signature.txt
             grep -F 'Authority=Developer ID Application:' signature.txt

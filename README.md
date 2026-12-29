@@ -5,6 +5,7 @@ Command line tools from the Swift packages of [ThorFuchs](https://github.com/Tho
 
 | Command | What it does | From |
 | --- | --- | --- |
+| `dgc` | Draw Mermaid, PlantUML and Graphviz diagrams, and turn data into charts | [Swift-Diagram-Engine](https://github.com/ThorFuchs/Swift-Diagram-Engine) |
 | `jnc` | Check, query, compare and transform JSON, with JSON Schema validation | [Swift-JSON](https://github.com/ThorFuchs/Swift-JSON) |
 | `lqc` | Render, validate and inspect Shopify Liquid templates | [Swift-Liquid](https://github.com/ThorFuchs/Swift-Liquid) |
 | `mdc` | Build HTML, EPUB, Word, OpenDocument, Typst, LaTeX and PDF from Markdown | [Swift-Markdown-Engine](https://github.com/ThorFuchs/Swift-Markdown-Engine) |
@@ -15,7 +16,8 @@ Examples, commands and exit codes: [thorfuchs.github.io/homebrew-tap](https://th
 ## Install
 
 ```sh
-brew install thorfuchs/tap/jnc thorfuchs/tap/lqc thorfuchs/tap/mdc thorfuchs/tap/mtc
+brew install thorfuchs/tap/dgc thorfuchs/tap/jnc thorfuchs/tap/lqc thorfuchs/tap/mdc thorfuchs/tap/mtc
+dgc help
 jnc help
 lqc --help
 mdc help
@@ -29,6 +31,8 @@ You get a finished program, so Swift is not needed.
   notarized by Apple.
 - **Linux:** arm64 and x86_64 with glibc 2.34 or later.
 
+`dgc` is also installed as `diagram-engine`. It draws on macOS only; on Linux it finds diagram types, checks diagram
+documents and writes the source for an engine.
 `jnc` is also installed as `swift-json`, the name used in its help and in the
 [documentation](https://github.com/ThorFuchs/Swift-JSON/blob/main/Documentation/CLI.md).
 `lqc` is also installed as `liquid`; see its

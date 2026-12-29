@@ -1,4 +1,24 @@
 {
+  "dgc": {
+    "format": "Diagrams",
+    "headline": "Draw diagrams and charts.",
+    "text": "Draws Mermaid, PlantUML, Graphviz, Vega-Lite and more as PDF, SVG or PNG, and turns data into charts from a catalogue of diagram types. Drawing needs macOS; on Linux dgc finds diagram types, checks diagram documents and writes the source for an engine.",
+    "alias": "diagram-engine",
+    "engine": "Swift Diagram Engine",
+    "repository": "https://github.com/ThorFuchs/Swift-Diagram-Engine",
+    "documentation": "https://thorfuchs.github.io/Swift-Diagram-Engine/",
+    "manual": "https://github.com/ThorFuchs/Swift-Diagram-Engine/blob/{version}/Sources/DiagramEngineCLI/DiagramEngineCLI.docc/Commands.md",
+    "colors": {"light": ["#086550", "#064c3c", "#dcf3ec"], "dark": ["#81e4c0", "#aaf0d8", "#173a30"]},
+    "capabilities": true,
+    "completions": "The formula installs completion for bash, zsh and fish, for both names.",
+    "teaser": "types",
+    "examples": [
+      {"id": "types", "title": "Find the right diagram type", "text": "Searches the catalogue by name, by other names and by purpose. dgc document writes an example of a type to start from.", "files": [], "command": "dgc types 'stacked column'", "exit": 0},
+      {"id": "check", "title": "Find mistakes in a diagram", "text": "Every problem names its place in the document and what to do. check draws nothing you have to clean up, and the exit status is 1.", "files": ["draft.json"], "command": "dgc check draft.json", "exit": 1},
+      {"id": "diagnostics", "title": "Read the problems in a script", "text": "Every message is one JSON object with its code and its place.", "files": [], "command": "dgc check draft.json --diagnostics json", "exit": 1},
+      {"id": "source", "title": "Turn data into a chart for the web", "text": "The document holds the data and says which column is what. Here it becomes a specification for Observable Plot; on macOS, dgc project sales.json --output sales.pdf draws it.", "files": ["sales.json"], "command": "dgc project sales.json --engine plot --source-only", "exit": 0}
+    ]
+  },
   "jnc": {
     "format": "JSON",
     "headline": "Check, query and change JSON.",
