@@ -27,6 +27,8 @@ class Mdc < Formula
     end
     on_intel do
       url "https://github.com/ThorFuchs/Swift-Markdown-Engine/releases/download/1.0.0-rc.5/swift-markdown-1.0.0-rc.5-linux-x86_64.tar.gz"
+      # Homebrew would read 86.64 out of this name.
+      version "1.0.0-rc.5"
       sha256 "b542d2656fd2cd717fe35a94dd3db660bd8419ad0ecacdcd9f0662201263c9e8"
     end
   end
