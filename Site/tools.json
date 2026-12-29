@@ -50,6 +50,26 @@
       {"id": "template", "title": "List what a template uses", "text": "Variables, filters and partials, without any data.", "files": [], "command": "lqc inspect template order.liquid", "exit": 0}
     ]
   },
+  "mdc": {
+    "format": "Markdown",
+    "headline": "Turn Markdown into documents.",
+    "text": "Builds HTML, EPUB, Word, OpenDocument, Typst, LaTeX and PDF from one Markdown file, with formulas and tables. No browser and no TeX are needed. Diagrams are drawn on macOS; on Linux they stay as source text.",
+    "alias": "swift-markdown",
+    "engine": "Swift Markdown Engine",
+    "repository": "https://github.com/ThorFuchs/Swift-Markdown-Engine",
+    "documentation": "https://github.com/ThorFuchs/Swift-Markdown-Engine",
+    "manual": "https://github.com/ThorFuchs/Swift-Markdown-Engine/blob/{version}/README.md",
+    "colors": {"light": ["#354caa", "#26387f", "#dee3f9"], "dark": ["#a6b8ff", "#c8d3ff", "#2c3560"]},
+    "capabilities": true,
+    "completions": "The formula installs completion for bash, zsh and fish, for both names.",
+    "teaser": "build",
+    "examples": [
+      {"id": "build", "title": "Write several formats at once", "text": "One run writes a web page, a Word document and a PDF. Formulas become MathML, Word equations and typeset math.", "files": ["report.md"], "command": "mdc build report.md --output out --target html,docx,pdf && ls out", "exit": 0},
+      {"id": "check", "title": "Find problems before publishing", "text": "check writes nothing. It reports what a strict build would refuse, with the place in the source, and the exit status is 1.", "files": ["draft.md"], "command": "mdc check draft.md", "exit": 1},
+      {"id": "diagnostics", "title": "Read the report in a script", "text": "Every message is one JSON object with its code, line and place.", "files": [], "command": "mdc check draft.md --diagnostics json", "exit": 1},
+      {"id": "trace", "title": "See how a document is read", "text": "Blocks, formulas and headings with their positions in the source.", "files": [], "command": "mdc trace report.md", "exit": 0}
+    ]
+  },
   "mtc": {
     "format": "KaTeX",
     "headline": "Check and render formulas.",
