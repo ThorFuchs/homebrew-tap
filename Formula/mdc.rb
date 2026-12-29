@@ -1,6 +1,6 @@
 class Mdc < Formula
   desc "Build HTML, EPUB, Word, OpenDocument, Typst, LaTeX and PDF from Markdown"
-  homepage "https://thorfuchs.github.io/Swift-Markdown-Engine/"
+  homepage "https://github.com/ThorFuchs/Swift-Markdown-Engine"
   # macOS: signed with a Developer ID and notarized by Apple. Linux is set below.
   url "https://github.com/ThorFuchs/Swift-Markdown-Engine/releases/download/1.0.0-rc.5/swift-markdown-1.0.0-rc.5-macos-arm64.tar.gz"
   sha256 "7a9c3617c8c3225c109e16d81eb13c70768110cee06e106626daf09f9c8d4bf6"

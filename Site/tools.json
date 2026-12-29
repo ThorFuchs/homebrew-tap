@@ -57,7 +57,7 @@
     "alias": "swift-markdown",
     "engine": "Swift Markdown Engine",
     "repository": "https://github.com/ThorFuchs/Swift-Markdown-Engine",
-    "documentation": "https://thorfuchs.github.io/Swift-Markdown-Engine/",
+    "documentation": "https://github.com/ThorFuchs/Swift-Markdown-Engine",
     "manual": "https://github.com/ThorFuchs/Swift-Markdown-Engine/blob/{version}/README.md",
     "colors": {"light": ["#354caa", "#26387f", "#dee3f9"], "dark": ["#a6b8ff", "#c8d3ff", "#2c3560"]},
     "capabilities": true,
