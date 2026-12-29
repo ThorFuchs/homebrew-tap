@@ -315,7 +315,7 @@ def tool_page(tool, tools):
 <section id="commands" class="band alt" aria-labelledby="commands-title">
   <div class="wrap">
     <h2 id="commands-title">Commands</h2>
-    <p class="section-lead">Read from the program itself. Help in the terminal uses the longer name <code>{esc(tool.alias)}</code>.</p>
+    <p class="section-lead">Read from the program itself.{long_name}</p>
     <div class="reference">
 {commands}
     </div>
@@ -331,6 +331,9 @@ def tool_page(tool, tools):
   </div>
 </section>
 </main>'''
+    # dgc calls itself dgc; the older tools use their long name.
+    help_text = run([tool.name, 'help'])[1] or ''
+    long_name = '' if help_text.startswith(tool.name + ' ') else f' Help in the terminal uses the longer name <code>{esc(tool.alias)}</code>.'
     return page(f'{tool.name}: {tool.headline.rstrip(".")}', tool.text, f'{tool.name}/', main, tools, '../', tool.name)
 
 
