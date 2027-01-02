@@ -32,6 +32,13 @@ jobs:
         run: |
           brew install --formula thorfuchs/tap/dgc thorfuchs/tap/jnc thorfuchs/tap/lqc thorfuchs/tap/mdc thorfuchs/tap/mtc
           brew test thorfuchs/tap/dgc thorfuchs/tap/jnc thorfuchs/tap/lqc thorfuchs/tap/mdc thorfuchs/tap/mtc
+      # `brew test` runs in a sandbox in which WebKit can't draw.
+      - name: Draw a Mermaid diagram with the installed program
+        if: runner.os == 'macOS'
+        run: |
+          printf 'flowchart LR\n  A --> B\n' > "$RUNNER_TEMP/flow.mmd"
+          dgc render "$RUNNER_TEMP/flow.mmd" --output "$RUNNER_TEMP/flow.svg"
+          grep -q '<svg' "$RUNNER_TEMP/flow.svg"
       - name: Check the signatures after installation
         if: runner.os == 'macOS'
         run: |

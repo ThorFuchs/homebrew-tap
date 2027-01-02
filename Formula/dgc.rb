@@ -51,12 +51,13 @@ class Dgc < Formula
     (testpath/"broken.json").write "{"
     shell_output("#{bin}/dgc check broken.json 2>&1", 1)
 
-    (testpath/"flow.mmd").write "flowchart LR\n  A --> B\n"
     if OS.mac?
-      system bin/"dgc", "render", "flow.mmd", "--output", "flow.svg"
-      assert_match "<svg", (testpath/"flow.svg").read
+      # Homebrew's sandbox keeps WebKit from drawing Mermaid, so a native engine draws here.
+      system bin/"dgc", "project", "sales.json", "--engine", "chart-graphics", "--output", "sales.pdf"
+      assert_equal "%PDF", (testpath/"sales.pdf").binread(4)
     else
       # No renderer runs on Linux.
+      (testpath/"flow.mmd").write "flowchart LR\n  A --> B\n"
       shell_output("#{bin}/dgc render flow.mmd 2>&1", 3)
     end
   end
